@@ -21,13 +21,15 @@ const defaultFilters: BookFiltersState = {
 };
 
 export function filterBooks(bookList: Book[], filters: BookFiltersState) {
-  const normalizedSearchTerm = filters.searchTerm.trim();
+  const normalizedSearchTerm = filters.searchTerm.trim().toLowerCase();
 
   return bookList.filter((book) => {
+    const normalizedTitle = book.title.toLowerCase();
+    const normalizedAuthor = book.author.toLowerCase();
     const matchesSearch =
       normalizedSearchTerm.length === 0 ||
-      book.title.includes(normalizedSearchTerm) ||
-      book.author.includes(normalizedSearchTerm);
+      normalizedTitle.includes(normalizedSearchTerm) ||
+      normalizedAuthor.includes(normalizedSearchTerm);
     const matchesGenre = filters.selectedGenre === "all" || book.genre === filters.selectedGenre;
     const matchesStatus =
       filters.readingStatus === "all" ||
